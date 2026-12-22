@@ -3,10 +3,17 @@ const lightboxImage = document.querySelector('.lightboxImage');
 const lightboxClose = document.querySelector('.lightboxClose');
 const imageButtons = document.querySelectorAll('.imageButton');
 
+let lastFocusedButton = null;
+
 const closeLightbox = () => {
+    if (!lightbox.classList.contains('is-open')) {
+        return;
+    }
+
     lightbox.classList.remove('is-open');
     lightbox.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('lightboxOpen');
+    lastFocusedButton.focus({ preventScroll: true });
 };
 
 imageButtons.forEach((button) => {
@@ -17,6 +24,8 @@ imageButtons.forEach((button) => {
         lightbox.classList.add('is-open');
         lightbox.setAttribute('aria-hidden', 'false');
         document.body.classList.add('lightboxOpen');
+        lastFocusedButton = button;
+        lightboxClose.focus();
     });
 });
 
@@ -28,6 +37,12 @@ lightbox.addEventListener('click', (event) => {
 });
 
 document.addEventListener('keydown', (event) => {
+    // Le bouton de fermeture est le seul élément actif : le focus y reste.
+    if (event.key === 'Tab' && lightbox.classList.contains('is-open')) {
+        event.preventDefault();
+        lightboxClose.focus();
+    }
+
     if (event.key === 'Escape') {
         closeLightbox();
     }

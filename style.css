@@ -1,4 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+@font-face {
+    font-family: 'Bebas Neue';
+    font-weight: 400;
+    font-display: swap;
+    src: url('public/fonts/bebas-neue-400.woff2') format('woff2');
+}
 
 *{
     box-sizing: border-box;
@@ -40,22 +45,6 @@ body.js-ready .reveal {
 body.js-ready .reveal.is-visible {
     opacity: 1;
     transform: translateY(0);
-}
-
-body.js-ready .heroContent.reveal {
-    transform: translateX(-24px) translateY(28px);
-}
-
-body.js-ready .heroContent.reveal.is-visible {
-    transform: translateX(-24px);
-}
-
-body.js-ready .heroImage.reveal {
-    transform: translateX(24px) translateY(28px);
-}
-
-body.js-ready .heroImage.reveal.is-visible {
-    transform: translateX(24px);
 }
 
 .revealDelay1 {
@@ -168,14 +157,6 @@ header {
     transform: translateX(-24px);
 }
 
-.nameGarage {
-    margin: 0 0 28px;
-    color: #E3B575;
-    font-size: 1.1rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-}
-
 h1 {
     margin: 0 0 32px;
     padding: 18px 15px;
@@ -210,6 +191,18 @@ h1::after {
 
 h1 span {
     white-space: nowrap;
+}
+
+h1 .h1Keyword {
+    display: block;
+    margin-bottom: 20px;
+    color: #E3B575;
+    font-family: Arial, sans-serif;
+    font-size: clamp(1rem, 1.4vw, 1.25rem);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+    white-space: normal;
 }
 
 .explicationGarage {
@@ -616,6 +609,54 @@ h1 span {
     }
 }
 
+/* Pages de prestations */
+.pageHero {
+    min-height: 0;
+    padding-top: clamp(40px, 5vw, 80px);
+    padding-bottom: clamp(48px, 5vw, 80px);
+}
+
+.pageHero h1 {
+    font-size: clamp(2.25rem, 4.5vw, 4.5rem);
+}
+
+.pageHero .heroImage img {
+    border-radius: 8px;
+}
+
+.breadcrumb {
+    margin: 0 0 24px;
+    color: #C1D8DE;
+    font-size: 0.95rem;
+}
+
+.breadcrumb a {
+    color: #FFE7BC;
+}
+
+.pageCards .cardMeca {
+    min-height: 0;
+}
+
+.sectionLead {
+    grid-column: 1 / -1;
+    max-width: 760px;
+    margin: 0;
+    color: #C1D8DE;
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.sectionLead a {
+    color: #FFE7BC;
+}
+
+@media (min-width: 1101px) {
+    .tarifsThree {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
 .location {
     width: 100%;
     max-width: var(--content-width);
@@ -629,7 +670,7 @@ h1 span {
     color: #FFFFFF;
 }
 
-.locationInfo h3 {
+.locationInfo h2 {
     margin: 0 0 20px;
     color: #FFFFFF;
     font-size: clamp(1.5rem, 3vw, 2.25rem);
@@ -689,7 +730,9 @@ footer {
     text-align: left;
 }
 
-footer h3 {
+footer .footerName {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.04em;
     flex: 1;
     margin: 0;
     color: #E3B575;
@@ -707,16 +750,23 @@ footer .footerAddress:hover {
     color: #E3B575;
 }
 
-footer .footerPhone {
+footer .footerContact {
     flex: 1;
-    margin: 0;
-    color: #FFE7BC;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
     text-align: right;
+}
+
+footer .footerPhone,
+footer .footerEmail {
+    color: #FFE7BC;
     font-weight: 600;
     text-decoration: none;
 }
 
-footer .footerPhone:hover {
+footer .footerPhone:hover,
+footer .footerEmail:hover {
     color: #E3B575;
 }
 
@@ -810,27 +860,9 @@ footer .footerPhone:hover {
         transform: none;
     }
 
-    body.js-ready .heroContent.reveal,
-    body.js-ready .heroContent.reveal.is-visible {
-        transform: translateY(28px);
-    }
-
-    body.js-ready .heroContent.reveal.is-visible {
-        transform: translateY(0);
-    }
-
     .heroImage {
         justify-content: center;
         transform: none;
-    }
-
-    body.js-ready .heroImage.reveal,
-    body.js-ready .heroImage.reveal.is-visible {
-        transform: translateY(28px);
-    }
-
-    body.js-ready .heroImage.reveal.is-visible {
-        transform: translateY(0);
     }
 
     .heroActions {
@@ -898,7 +930,7 @@ footer .footerPhone:hover {
         left: 0;
         z-index: 10;
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(3, 1fr);
         background-color: #042E42;
         box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.2);
     }
@@ -932,9 +964,9 @@ footer .footerPhone:hover {
         text-align: center;
     }
 
-    footer h3,
+    footer .footerName,
     footer .footerAddress,
-    footer .footerPhone {
+    footer .footerContact {
         flex: none;
         text-align: center;
     }
